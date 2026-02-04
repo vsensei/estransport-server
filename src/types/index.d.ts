@@ -198,3 +198,29 @@ export interface StopInfoResponse {
 export interface StopsAndStationsDataResponse {
   data: { stopsByBbox: StopStationData[] };
 }
+
+export interface LiveVehicleInfo {
+  //type: TransportType;
+  //lineNumber: string;
+  lat: number;
+  lon: number;
+  headingDegrees: number;
+  endStopName: string;
+  //speed: number | null;
+}
+
+export type LiveVehicleResponseType = '1' | '2' | '3' | '7';
+export type TransportType = 'TRAM' | 'BUS' | 'RAIL';
+
+export type LiveVehicleResponseLine = [
+  LiveVehicleResponseType,
+  string,
+  `${number}`,
+  `${number}`,
+  string,
+  `${number}`,
+  string,
+  string,
+  string,
+  string,
+];
