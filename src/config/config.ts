@@ -1,5 +1,7 @@
 import dotenv from 'dotenv';
 
+import type { LiveVehicleResponseType, TransportType } from '../types';
+
 dotenv.config();
 
 interface Config {
@@ -10,7 +12,18 @@ interface Config {
   mocksPath: string;
   transportDataUrl: string;
   useMockedData: boolean;
+  liveVehicleTypeAdapter: Record<LiveVehicleResponseType, TransportType>;
 }
+
+const LIVE_VEHICLE_TYPE_ADAPTER: Record<
+  LiveVehicleResponseType,
+  TransportType
+> = {
+  '1': 'BUS',
+  '2': 'BUS',
+  '3': 'TRAM',
+  '7': 'BUS',
+};
 
 const config: Config = {
   port: Number(process.env.PORT) || 3001,
@@ -20,6 +33,7 @@ const config: Config = {
   mocksPath: `${__dirname}/../localMocks`,
   transportDataUrl: process.env.LIVE_DATA_URL || '',
   useMockedData: process.env.USE_MOCKED_DATA === 'true',
+  liveVehicleTypeAdapter: LIVE_VEHICLE_TYPE_ADAPTER,
 };
 
 export default config;

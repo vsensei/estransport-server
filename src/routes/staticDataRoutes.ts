@@ -10,10 +10,7 @@ const staticDataRouter = Router();
 
 staticDataRouter.get('/autocomplete/:searchQuery', getAutocompleteLocations);
 staticDataRouter.get('/stopInfo/:stopId', getStopInfo);
-staticDataRouter.get('/stops/:minLat/:minLon/:maxLat/:maxLon', getStops);
-staticDataRouter.get(
-  '/itinerary/:startLat/:startLon/:finishLat/:finishLon',
-  getItineraries,
-);
+staticDataRouter.get('/stops', getStops);
+staticDataRouter.get('/itinerary', getItineraries);
 
 export default staticDataRouter;
