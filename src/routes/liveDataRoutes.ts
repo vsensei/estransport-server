@@ -1,8 +1,12 @@
 import { Router } from 'express';
-import { getLiveTransportData } from '../controllers/liveDataController';
+import {
+  getRouteLiveData,
+  getRoutesLiveData,
+} from '../controllers/liveDataController';
 
 const liveDataRouter = Router();
 
-liveDataRouter.get('/', getLiveTransportData);
+liveDataRouter.get('/route/:lineQuery', getRouteLiveData);
+liveDataRouter.get('/routes/:linesQuery', getRoutesLiveData);
 
 export default liveDataRouter;
